@@ -1,5 +1,5 @@
 'use strict';
-const PREFIX='shl-recall:'+encodeURIComponent(self.registration.scope)+':',CACHE=PREFIX+'v1.1.1';
+const PREFIX='shl-recall:'+encodeURIComponent(self.registration.scope)+':',CACHE=PREFIX+'v1.1.2';
 const FILES=['./','./index.html','./style.css','./content.js','./formulas.js','./search-map.js','./core.js','./app.js','./manifest.webmanifest','./icon.svg','./icon.png','./SOURCES.txt','./FORMULA-SOURCES.txt','./LICENSE-OpenCC.txt'];
 const URLS=FILES.map(x=>new URL(x,self.registration.scope).href),ALLOWED=new Set(URLS);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS.map(url=>new Request(url,{cache:'reload'}))))));
